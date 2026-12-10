@@ -96,41 +96,41 @@ class TaskListScreen extends StatelessWidget {
       );
     }
 
-return Column(
-  children: [
-    const TaskSearchControls(),
-    if (viewModel.visibleTasks.isEmpty)
-      const Expanded(
-        child: Center(
-          child: Text('No hay resultados para estos filtros.'),
-        ),
-      )
-    else
-      Expanded(
-        child: RefreshIndicator(
-          onRefresh: () => context.read<TasksViewModel>().loadTasks(),
-          child: ListView.builder(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.all(16),
-            itemCount: viewModel.visibleTasks.length,
-            itemBuilder: (context, index) {
-              final task = viewModel.visibleTasks[index];
-              return Card(
-                child: ListTile(
-                  leading: Icon(task.isCompleted
-                      ? Icons.check_circle
-                      : Icons.radio_button_unchecked),
-                  title: Text(task.title),
-                  subtitle: Text('Prioridad: ${task.priority}'),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.push('/task/${task.id}'),
-                ),
-              );
-            },
+    return Column(
+      children: [
+        const TaskSearchControls(),
+        if (viewModel.visibleTasks.isEmpty)
+          const Expanded(
+            child: Center(child: Text('No hay resultados para estos filtros.')),
+          )
+        else
+          Expanded(
+            child: RefreshIndicator(
+              onRefresh: () => context.read<TasksViewModel>().loadTasks(),
+              child: ListView.builder(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.all(16),
+                itemCount: viewModel.visibleTasks.length,
+                itemBuilder: (context, index) {
+                  final task = viewModel.visibleTasks[index];
+                  return Card(
+                    child: ListTile(
+                      leading: Icon(
+                        task.isCompleted
+                            ? Icons.check_circle
+                            : Icons.radio_button_unchecked,
+                      ),
+                      title: Text(task.title),
+                      subtitle: Text('Prioridad: ${task.priority}'),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => context.push('/task/${task.id}'),
+                    ),
+                  );
+                },
+              ),
+            ),
           ),
-        ),
-      ),
-  ],
-);
+      ],
+    );
   }
 }

@@ -1,20 +1,27 @@
 # taskflow
 
-A new Flutter project.
+### **Problema**
 
-## Getting Started
+Los estudiantes universitarios suelen manejar varias actividades relacionadas con sus estudios, como deberes, pruebas, proyectos y entregas. Al no contar con una herramienta que centralice esta información, pueden olvidar actividades importantes o tener dificultades para organizar su tiempo.
 
-This project is a starting point for a Flutter application.
+**Usuario objetivo:** Estudiantes de educación superior que buscan una manera sencilla de registrar, organizar y controlar sus actividades académicas.
 
-A few resources to get you started if this is your first Flutter project:
+### **Historias de usuario y criterios de aceptación**
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+1\. **Visualización de actividades:** Como estudiante, necesito acceder a un listado de mis actividades para identificar rápidamente cuáles debo realizar.\
+**Criterio de aceptación:** Cada registro debe mostrar el nombre de la actividad, su prioridad y si se encuentra completada o pendiente.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+2\. **Información de las actividades:** Como estudiante, deseo consultar individualmente cada actividad para conocer toda la información relacionada con ella.\
+**Criterio de aceptación:** Al seleccionar una actividad, el sistema presenta su título, descripción, prioridad, estado y usuario al que pertenece.
+
+3\. **Registro de actividades:** Como estudiante, quiero incorporar nuevas actividades académicas para llevar un control de mis responsabilidades.\
+**Criterio de aceptación:** El sistema permite completar los campos de título, descripción y prioridad. Al registrar la información correctamente, la actividad se muestra en el listado.
+
+4\. **Actualización de actividades:** Como estudiante, necesito modificar los datos de una actividad cuando existan cambios en su información.\
+**Criterio de aceptación:** Una vez guardadas las modificaciones, la información actualizada debe visualizarse tanto en el listado como en los detalles de la actividad.
+
+5\. **Eliminación de actividades:** Como estudiante, quiero retirar actividades que ya no forman parte de mis pendientes para mantener organizado mi listado.\
+**Criterio de aceptación:** El sistema solicita confirmar la acción y, una vez aceptada, elimina la actividad del listado.
 
 ## Alcance de TaskFlow
 
@@ -65,3 +72,26 @@ DELETE /tasks/:id eliminar tarea
 
 La API concreta se elegirá después. Estas rutas son requisitos, no
 direcciones de un servidor ya conectado.
+
+## Requisitos
+Flutter SDK, Android SDK y un emulador o teléfono.
+
+## Instalación
+flutter pub get
+flutter run
+
+## Arquitectura
+View → ViewModel → Repository → TaskApiService → API.
+
+## API y limitaciones
+URL, endpoints, campos JSON y qué cambios son simulados.
+
+## Pruebas
+flutter analyze
+flutter test
+
+## Capturas
+![Pantalla principal](screenshots/image1.png)
+
+### Detalle de tarea
+![Detalle de tarea](screenshots/image2.png)
