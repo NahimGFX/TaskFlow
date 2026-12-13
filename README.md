@@ -1,97 +1,64 @@
-# taskflow
+# TaskFlow
 
-### **Problema**
+TaskFlow es una aplicación Flutter para estudiantes universitarios que necesitan organizar deberes, proyectos y entregas. Reúne sus actividades en una lista y permite consultar cuáles siguen pendientes.
 
-Los estudiantes universitarios suelen manejar varias actividades relacionadas con sus estudios, como deberes, pruebas, proyectos y entregas. Al no contar con una herramienta que centralice esta información, pueden olvidar actividades importantes o tener dificultades para organizar su tiempo.
+## Funciones
 
-**Usuario objetivo:** Estudiantes de educación superior que buscan una manera sencilla de registrar, organizar y controlar sus actividades académicas.
+| Acción | Qué hace la aplicación |
+| --- | --- |
+| Consultar tareas | Muestra el título, la prioridad y el estado. Permite buscar por título y filtrar por tareas pendientes. |
+| Ver el detalle | Muestra el título, la descripción, la prioridad, el estado y el identificador del usuario de prueba. |
+| Crear una tarea | Solicita título, descripción y prioridad. El título debe tener al menos tres caracteres. |
+| Actualizar una tarea | Permite editar el título y marcar la tarea como completada o pendiente. |
+| Eliminar una tarea | Solicita confirmación antes de retirarla del listado. |
 
-### **Historias de usuario y criterios de aceptación**
+Si falla la carga, la aplicación muestra un mensaje y permite reintentar. Si se abre un identificador inexistente, muestra que la tarea no se encontró.
 
-1\. **Visualización de actividades:** Como estudiante, necesito acceder a un listado de mis actividades para identificar rápidamente cuáles debo realizar.\
-**Criterio de aceptación:** Cada registro debe mostrar el nombre de la actividad, su prioridad y si se encuentra completada o pendiente.
+## Ejecutar en Android
 
-2\. **Información de las actividades:** Como estudiante, deseo consultar individualmente cada actividad para conocer toda la información relacionada con ella.\
-**Criterio de aceptación:** Al seleccionar una actividad, el sistema presenta su título, descripción, prioridad, estado y usuario al que pertenece.
+Se necesita Flutter con Dart compatible con `^3.13.7`, Android SDK y un emulador o un dispositivo Android. La lista remota requiere conexión a internet.
 
-3\. **Registro de actividades:** Como estudiante, quiero incorporar nuevas actividades académicas para llevar un control de mis responsabilidades.\
-**Criterio de aceptación:** El sistema permite completar los campos de título, descripción y prioridad. Al registrar la información correctamente, la actividad se muestra en el listado.
+Desde la raíz del proyecto, ejecuta estos comandos.
 
-4\. **Actualización de actividades:** Como estudiante, necesito modificar los datos de una actividad cuando existan cambios en su información.\
-**Criterio de aceptación:** Una vez guardadas las modificaciones, la información actualizada debe visualizarse tanto en el listado como en los detalles de la actividad.
-
-5\. **Eliminación de actividades:** Como estudiante, quiero retirar actividades que ya no forman parte de mis pendientes para mantener organizado mi listado.\
-**Criterio de aceptación:** El sistema solicita confirmar la acción y, una vez aceptada, elimina la actividad del listado.
-
-## Alcance de TaskFlow
-
-Problema: necesito organizar plan de estudio y saber cuáles faltan.
-Usuario objetivo: estudiante que planifica entregas semanales.
-
-### Historias de usuario y criterios de aceptación
-
-1. Como estudiante de programación, quiero listar mis actividades de estudio para organizar los temas que debo aprender.
-   Criterio: la lista muestra el título, la prioridad y el estado de cada actividad de aprendizaje.
-
-2. Como estudiante de programación, quiero consultar el detalle de una actividad para conocer los temas que debo estudiar.
-   Criterio: al tocar una tarjeta aparece la descripción completa de la actividad seleccionada.
-
-3. Como estudiante de programación, quiero crear nuevas actividades de estudio para registrar temas que deseo aprender.
-   Criterio: el formulario permite registrar una actividad con título, descripción y prioridad, y la lista muestra la nueva tarea.
-
-4. Como estudiante de programación, quiero editar mis actividades de estudio para actualizar los temas o contenidos que debo aprender.
-   Criterio: los cambios guardados se reflejan en la lista y en el detalle de la actividad.
-
-5. Como estudiante de programación, quiero eliminar actividades de estudio que ya no necesito para mantener organizada mi planificación.
-   Criterio: después de confirmar la eliminación, la actividad desaparece de la lista.
-
-### Modelo de datos
-
-Task: id (entero único), title (texto), description (texto),
-priority (Alta, Media o Baja), isCompleted (verdadero/falso),
-userId (entero que identifica al usuario de prueba).
-
-### Pantallas previstas
-
-Lista: tarjetas de tareas y acción para crear.
-Detalle: información completa y futuras acciones de editar o eliminar.
-Formulario: campos de título, descripción y prioridad.
-
-### Requisitos no funcionales
-
-La navegación debe tener textos comprensibles.
-Un id inexistente debe mostrar un mensaje en vez de cerrar la app.
-
-### Contrato de API
-
-GET /tasks listar tareas
-GET /tasks/:id consultar detalle
-POST /tasks crear tarea
-PATCH /tasks/:id actualizar tarea
-DELETE /tasks/:id eliminar tarea
-
-La API concreta se elegirá después. Estas rutas son requisitos, no
-direcciones de un servidor ya conectado.
-
-## Requisitos
-Flutter SDK, Android SDK y un emulador o teléfono.
-
-## Instalación
+```bash
 flutter pub get
 flutter run
+```
 
-## Arquitectura
-View → ViewModel → Repository → TaskApiService → API.
+Para generar el APK de entrega, ejecuta `flutter build apk --release`. El archivo se genera en `build/app/outputs/flutter-apk/app-release.apk`.
 
-## API y limitaciones
-URL, endpoints, campos JSON y qué cambios son simulados.
+## Arquitectura y datos
+
+La interfaz usa Provider para observar el `TasksViewModel`. El modelo de vista consulta `TaskRepository`, cuya implementación remota llama a `TaskApiService` mediante Dio.
+
+El modelo `Task` contiene `id`, `title`, `description`, `priority`, `isCompleted` y `userId`. El servicio consulta `https://jsonplaceholder.typicode.com` con estos métodos.
+
+| Método y ruta | Uso |
+| --- | --- |
+| `GET /todos?userId=2` | Cargar el listado del usuario de prueba. El detalle usa la tarea que ya se cargó. |
+| `POST /todos` | Simular la creación de una tarea. |
+| `PATCH /todos/{id}` | Simular la edición del título. |
+| `DELETE /todos/{id}` | Simular la eliminación. |
+
+JSONPlaceholder simula las escrituras. La app guarda los cambios en memoria durante la sesión y al actualizar vuelve a cargar los datos de ejemplo. Como la API no proporciona descripción ni prioridad en las tareas de ejemplo, la interfaz muestra «Sin descripción (API)» y «Sin prioridad (API)».
 
 ## Pruebas
+
+```bash
 flutter analyze
 flutter test
+```
 
-## Capturas
-![Pantalla principal](screenshots/image1.png)
+La verificación de la entrega registró 4 pruebas aprobadas y 7 observaciones informativas del analizador.
 
-### Detalle de tarea
-![Detalle de tarea](screenshots/image2.png)
+## Capturas y presentación
+
+### Listado remoto
+
+![Listado remoto de tareas con sus estados](docs/capturas/01-lista.png)
+
+### Detalle de una tarea
+
+![Detalle y acciones de una tarea](docs/capturas/02-detalle.png)
+
+La [presentación escrita](docs/entrega-final.md) incluye también las capturas de validación del formulario y recuperación tras un error de conexión.
